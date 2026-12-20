@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edit Application | JobTrack</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6fb;
+    color: #202438;
+    padding: 30px 16px;
+    transition: 0.3s;
+}
+
+body.dark {
+    background: #151923;
+    color: #f1f3f8;
+}
+
+.container {
+    max-width: 600px;
+    margin: 35px auto;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.header h1 {
+    font-size: 27px;
+}
+
+.subtitle {
+    color: #7d8497;
+    margin-top: 7px;
+}
+
+.card {
+    background: white;
+    padding: 28px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px #17213a12;
+}
+
+.dark .card {
+    background: #222938;
+    box-shadow: none;
+}
+
+label {
+    display: block;
+    margin: 18px 0 8px;
+    font-weight: 600;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dce0e9;
+    border-radius: 7px;
+    font-size: 15px;
+    background: white;
+    color: #202438;
+    outline: none;
+}
+
+.dark input,
+.dark select,
+.dark textarea {
+    background: #151c29;
+    color: white;
+    border-color: #424c60;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+}
+
+button, .cancel {
+    padding: 12px 20px;
+    border-radius: 7px;
+    border: none;
+    font-size: 15px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.save {
+    background: #4263eb;
+    color: white;
+}
+
+.cancel {
+    background: #e9ecf3;
+    color: #333;
+}
+
+.theme-btn {
+    background: #202b46;
+    color: white;
+}
+
+.dark .theme-btn {
+    background: #f0c75e;
+    color: #202438;
+}
+
+.dark .cancel {
+    background: #394254;
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <div>
+            <h1>Edit Application</h1>
+            <p class="subtitle">Update your job application details</p>
+        </div>
+
+        <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">
+            Dark Mode
+        </button>
+    </div>
+
+    <div class="card">
+
+        <form method="POST">
+
+            <label>Company Name</label>
+            <input type="text" name="company"
+                   value="{{ job.company }}" required>
+
+            <label>Job Role</label>
+            <input type="text" name="role"
+                   value="{{ job.role }}" required>
+
+            <label>Status</label>
+            <select name="status">
+                <option value="Applied" {% if job.status == 'Applied' %}selected{% endif %}>Applied</option>
+                <option value="Interview" {% if job.status == 'Interview' %}selected{% endif %}>Interview</option>
+                <option value="Offer" {% if job.status == 'Offer' %}selected{% endif %}>Offer</option>
+                <option value="Rejected" {% if job.status == 'Rejected' %}selected{% endif %}>Rejected</option>
+            </select>
+
+            <label>Date Applied</label>
+            <input type="date" name="date_applied"
+                   value="{{ job.date_applied }}">
+
+            <label>Notes</label>
+            <textarea name="notes" placeholder="Add notes...">{{ job.notes }}</textarea>
+
+            <div class="buttons">
+                <button type="submit" class="save">Save Changes</button>
+                <a href="/" class="cancel">Cancel</a>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+<script>
+function toggleTheme() {
+    document.body.classList.toggle("dark");
+
+    const isDark = document.body.classList.contains("dark");
+
+    document.getElementById("themeBtn").textContent =
+        isDark ? "Light Mode" : "Dark Mode";
+
+    localStorage.setItem("jobtrack-theme", isDark ? "dark" : "light");
+}
+
+if (localStorage.getItem("jobtrack-theme") === "dark") {
+    document.body.classList.add("dark");
+    document.getElementById("themeBtn").textContent = "Light Mode";
+}
+</script>
+</body>
+</html>
